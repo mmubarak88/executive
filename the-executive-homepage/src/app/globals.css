@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ---- Typefaces ---- */
+/* Fraunces: editorial display serif, used with restraint for statements */
+@import "@fontsource/fraunces/latin-300.css";
+@import "@fontsource/fraunces/latin-400.css";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-400-italic.css";
+@import "@fontsource/fraunces/latin-500-italic.css";
+/* Manrope: contemporary grotesk for interface, body and structure */
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+
+/* ---- Design tokens ---- */
+:root {
+  /* Canvas */
+  --color-ivory: #f3efe6;
+  --color-ivory-deep: #eae3d3;
+  --color-white: #fffdf9;
+
+  /* Ink */
+  --color-ink: #1a1815;
+  --color-ink-70: rgba(26, 24, 21, 0.7);
+  --color-ink-45: rgba(26, 24, 21, 0.45);
+
+  /* Stone (secondary text, dividers, materials) */
+  --color-stone: #948b7c;
+  --color-stone-light: #cfc7b6;
+
+  /* Deep — selective dramatic editorial moments */
+  --color-deep: #141310;
+  --color-deep-ivory: rgba(243, 239, 230, 0.86);
+  --color-deep-ivory-70: rgba(243, 239, 230, 0.62);
+  --color-deep-line: rgba(243, 239, 230, 0.16);
+
+  /* Brass — extremely restrained metallic mark */
+  --color-brass: #8a7148;
+  --color-brass-bright: #a68c5b;
+
+  /* Hairlines */
+  --color-line: rgba(26, 24, 21, 0.12);
+  --color-line-strong: rgba(26, 24, 21, 0.2);
+
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Manrope", -apple-system, "Segoe UI", sans-serif;
+
+  /* Fluid type scale */
+  --text-hero: clamp(3rem, 3.6vw + 2.2rem, 7.25rem);
+  --text-display-xl: clamp(2.5rem, 3vw + 1.6rem, 5.25rem);
+  --text-display-lg: clamp(2rem, 2vw + 1.4rem, 3.75rem);
+  --text-display-md: clamp(1.625rem, 1.2vw + 1.25rem, 2.5rem);
+  --text-display-sm: clamp(1.25rem, 0.6vw + 1.05rem, 1.625rem);
+  --text-body-lg: clamp(1.0625rem, 0.3vw + 0.98rem, 1.3125rem);
+  --text-body: 1rem;
+  --text-caption: 0.8125rem;
+
+  /* Layout */
+  --container-max: 1480px;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --section-py: clamp(4.5rem, 9vw, 8.5rem);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 0.9s;
+  --duration-fast: 0.35s;
+}
+
+@theme inline {
+  --color-ivory: var(--color-ivory);
+  --color-ivory-deep: var(--color-ivory-deep);
+  --color-white: var(--color-white);
+  --color-ink: var(--color-ink);
+  --color-stone: var(--color-stone);
+  --color-stone-light: var(--color-stone-light);
+  --color-deep: var(--color-deep);
+  --color-brass: var(--color-brass);
+  --color-brass-bright: var(--color-brass-bright);
+  --color-line: var(--color-line);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 100rem;
+}
+
+/* ---- Base ---- */
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+
+/* Visible, elegant focus state — never removed, only restyled */
+:focus-visible {
+  outline: 1.5px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Shared editorial primitives ---- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+.rule {
+  height: 1px;
+  width: 100%;
+  background: var(--color-line);
+}
+
+.container-editorial {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
